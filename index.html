@@ -9,6 +9,7 @@
   main { background: #fff; padding: 28px 28px 20px; border: 1px solid #DDE1E7; }
   h1 { font-size: 24px; margin: 0 0 4px; }
   h2 { font-size: 18px; margin: 28px 0 8px; }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
   .meta { color: #5B6675; font-size: 14px; margin-bottom: 20px; }
   hr { border: 0; border-top: 1px solid #DDE1E7; margin: 40px 0; }
   a { color: #1D4ED8; }
@@ -30,7 +31,7 @@
   <li>회원가입과 로그인이 없고 이름, 전화번호, 이메일을 묻지 않습니다.</li>
   <li>진행 상황(깬 스테이지, 별, 스크랩, 코어, 연구), 설정, 산 상품의 구매 토큰, 광고 보상을 받은 횟수와 시각은 기기의 앱 전용 저장 공간에 저장됩니다.</li>
   <li>개발자는 서버를 두지 않으며 이 기록을 받아 보지 않습니다.</li>
-  <li>기기에서 Google 자동 백업을 켜 두었다면 게임 기록이 이용자의 Google 드라이브에 백업되고, 새 기기에서 복원될 수 있습니다. 개발자는 이 백업을 볼 수 없습니다.</li>
+  <li>기기에서 Google 자동 백업을 켜 두었다면 위의 게임 기록 파일이 이용자의 Google 계정에 백업되고, 앱을 다시 설치하거나 새 기기로 옮길 때 돌아옵니다. 백업은 Android가 하며 보통 하루에 한 번쯤 이루어집니다. 광고 동의에서 고른 내용과 광고 SDK의 자료는 백업에 넣지 않습니다. 개발자는 이 백업을 볼 수 없습니다.</li>
 </ul>
 
 <h2>2. 광고 (Google AdMob)</h2>
@@ -55,10 +56,23 @@
   <li>광고 ID는 기기 설정의 광고 메뉴에서 재설정하거나 삭제할 수 있습니다.</li>
 </ul>
 
+<h3>미국 일부 주의 이용자: 판매 또는 공유 거부</h3>
+<p>캘리포니아를 비롯해 개인정보 보호법이 있는 미국의 주에서는, 맞춤 광고를 위해 2번의 정보가 Google 같은 광고 회사에 전달되는 것을 개인 정보의 "판매" 또는 "공유"로 볼 수 있습니다. 그 주의 이용자는 이를 거부할 수 있습니다.</p>
+<ol>
+  <li>앱의 홈 화면에서 오른쪽 위의 설정 버튼을 누릅니다.</li>
+  <li>"광고 개인정보 설정" 옆의 "열기"를 누릅니다.</li>
+  <li>Google의 선택 화면에서 "Don't sell or share my data"(내 데이터를 판매하거나 공유하지 않음)를 고르고 "Save and close"(저장하고 닫기)를 누릅니다.</li>
+</ol>
+<ul>
+  <li>같은 화면에서 언제든 다시 바꿀 수 있습니다. 앱을 다시 설치하면 다시 골라야 합니다.</li>
+  <li>거부해도 게임의 모든 기능을 그대로 쓸 수 있습니다. 광고는 계속 나오지만, 이 앱의 정보를 맞춤 광고에 쓰려고 판매하거나 공유하지 않습니다. 다른 회사가 이미 가진 정보에 따른 관심 기반 광고는 여전히 보일 수 있습니다.</li>
+  <li>이 버튼은 인터넷에 연결되어 있고 이 선택이 필요한 지역에서만 보입니다. 광고를 불러오지 않는 프리미엄 이용자에게는 보이지 않습니다. 버튼이 보이지 않으면 위의 이메일로 문의해 주십시오.</li>
+</ul>
+
 <h2>4. 인앱 구매 (Google Play 결제)</h2>
 <ul>
   <li>결제는 Google Play가 처리합니다. 앱과 개발자는 카드 번호 같은 결제 수단의 정보를 받지 않습니다.</li>
-  <li>앱은 산 상품을 주고 복원하려고 Google Play에서 상품 이름과 구매 토큰을 받아 기기에 저장합니다.</li>
+  <li>앱은 산 상품을 주고 복원하려고 Google Play에서 상품 이름과 구매 토큰을 받아 기기의 게임 기록 파일에 저장합니다. 이 파일은 1번의 자동 백업에 들어갑니다.</li>
   <li>개발자는 Google Play Console에서 주문 번호, 상품, 금액, 날짜, 나라를 볼 수 있고 환불과 문의에만 씁니다.</li>
 </ul>
 
@@ -71,17 +85,17 @@
 </ul>
 
 <h2>6. 제3자 제공</h2>
-<p>2~4번에 적은 Google의 광고, 동의, 결제 도구 말고는 앱이 정보를 다른 곳에 보내지 않습니다. Firebase를 비롯한 사용 분석 도구나 오류 수집 도구를 따로 넣지 않았습니다. 개발자는 이용자의 정보를 팔지 않습니다.</p>
+<p>2~4번에 적은 Google의 광고, 동의, 결제 도구 말고는 앱이 정보를 다른 곳에 보내지 않습니다. Firebase를 비롯한 사용 분석 도구나 오류 수집 도구를 따로 넣지 않았습니다. 개발자는 돈을 받고 이용자의 정보를 팔지 않습니다. 다만 맞춤 광고를 위해 2번의 정보가 전달되는 것은 미국 일부 주의 법에서 "판매" 또는 "공유"로 볼 수 있고, 3번에 적은 방법으로 거부할 수 있습니다.</p>
 
 <h2>7. 보관과 삭제</h2>
 <ul>
   <li>앱의 설정에 있는 "데이터 초기화"로 게임 기록을 지울 수 있습니다. 산 상품과 남은 산 코어, 구매 토큰은 잃어버리지 않도록 남겨 둡니다.</li>
-  <li>앱을 삭제하면 기기에 저장된 기록이 모두 지워집니다. Google 드라이브의 백업은 이용자의 Google 계정에서 지울 수 있습니다.</li>
+  <li>앱을 삭제하면 기기에 저장된 기록이 모두 지워집니다. 자동 백업을 켜 두었다면 앱을 다시 설치할 때 마지막 백업이 돌아옵니다. 백업은 기기의 백업 설정에서 끄거나 이용자의 Google 드라이브에서 지울 수 있습니다.</li>
   <li>Google이 수집한 정보의 보관 기간은 Google의 방침을 따릅니다.</li>
 </ul>
 
-<h2>8. 어린이</h2>
-<p>앱은 만 13세 이상을 대상으로 합니다. 만 13세 미만 어린이의 개인 정보를 알면서 수집하지 않습니다.</p>
+<h2>8. 어린이와 청소년</h2>
+<p>앱은 만 16세 이상을 대상으로 합니다. 만 16세 미만 어린이와 청소년의 개인 정보를 알면서 수집하지 않습니다. 만 16세 미만의 정보가 수집된 것을 알게 되면 위의 이메일로 알려 주십시오.</p>
 
 <h2>9. 방침 변경</h2>
 <p>내용이 바뀌면 이 페이지에 시행일과 함께 알립니다. 궁금한 점은 위 이메일로 문의해 주십시오.</p>
@@ -100,7 +114,7 @@
   <li>There is no sign-up or login, and the app does not ask for your name, phone number or email.</li>
   <li>Your progress (cleared stages, stars, scrap, cores, research), settings, purchase tokens of the items you bought, and how often and when you received ad rewards are stored in the app's private storage on your device.</li>
   <li>The developer runs no server and does not receive this information.</li>
-  <li>If Google automatic backup is turned on for your device, your game progress may be backed up to your own Google Drive and restored on a new device. The developer cannot see this backup.</li>
+  <li>If Google automatic backup is turned on for your device, the game progress file described above is backed up to your own Google account and comes back when you reinstall the app or move to a new device. Android makes the backup, usually about once a day. Your ad consent choices and the data of the ads SDK are not included. The developer cannot see this backup.</li>
 </ul>
 
 <h2>2. Advertising (Google AdMob)</h2>
@@ -125,10 +139,23 @@
   <li>You can reset or delete your advertising ID in the ads section of your device settings.</li>
 </ul>
 
+<h3>Players in certain US states: opting out of sale or sharing</h3>
+<p>Under the privacy laws of California and certain other US states, passing the information in section 2 to advertising companies such as Google for personalized ads may be considered a "sale" or "sharing" of personal information. If you live in one of these states, you can opt out.</p>
+<ol>
+  <li>On the home screen of the app, tap the settings button at the top right.</li>
+  <li>Next to "Ad privacy choices", tap "Open".</li>
+  <li>On Google's form, choose "Don't sell or share my data" and tap "Save and close".</li>
+</ol>
+<ul>
+  <li>You can change your choice at any time on the same screen. If you reinstall the app, you need to choose again.</li>
+  <li>Every part of the game works the same if you opt out. Ads are still shown, but information from this app is not sold or shared for personalized ads. You may still see interest-based ads that rely on information other companies already have.</li>
+  <li>The button appears only when you are online and in a region where this choice applies. It is not shown to players who own Premium, because no ads are loaded for them. If you cannot see the button, please write to the email address above.</li>
+</ul>
+
 <h2>4. In-app purchases (Google Play Billing)</h2>
 <ul>
   <li>Payments are processed by Google Play. The app and the developer do not receive your payment details, such as card numbers.</li>
-  <li>To deliver and restore what you bought, the app receives the product name and purchase token from Google Play and stores them on your device.</li>
+  <li>To deliver and restore what you bought, the app receives the product name and purchase token from Google Play and stores them in the game progress file on your device. This file is part of the automatic backup described in section 1.</li>
   <li>In Google Play Console the developer can see the order number, product, amount, date and country, and uses them only for refunds and support.</li>
 </ul>
 
@@ -141,17 +168,17 @@
 </ul>
 
 <h2>6. Sharing with third parties</h2>
-<p>Apart from the Google advertising, consent and payment tools described in sections 2 to 4, the app does not send information anywhere. No separate usage analytics or crash reporting tool, such as Firebase, is included. The developer does not sell your information.</p>
+<p>Apart from the Google advertising, consent and payment tools described in sections 2 to 4, the app does not send information anywhere. No separate usage analytics or crash reporting tool, such as Firebase, is included. The developer does not sell your information for money. However, passing the information in section 2 for personalized ads may be considered a "sale" or "sharing" under the laws of certain US states, and you can opt out as described in section 3.</p>
 
 <h2>7. Retention and deletion</h2>
 <ul>
   <li>You can erase your game progress with "Reset data" in Settings. Items you bought, remaining purchased cores and purchase tokens are kept so that you do not lose them.</li>
-  <li>Uninstalling the app deletes everything stored on your device. Backups in Google Drive can be deleted from your Google account.</li>
+  <li>Uninstalling the app deletes everything stored on your device. If automatic backup is on, the last backup comes back when you reinstall the app. You can turn backup off in your device's backup settings or delete backups in your Google Drive.</li>
   <li>Information collected by Google is kept according to Google's policies.</li>
 </ul>
 
-<h2>8. Children</h2>
-<p>The app is intended for people aged 13 and over. We do not knowingly collect personal information from children under 13.</p>
+<h2>8. Children and teenagers</h2>
+<p>The app is intended for people aged 16 and over. We do not knowingly collect personal information from anyone under 16. If you believe that information about someone under 16 has been collected, please write to the email address above.</p>
 
 <h2>9. Changes</h2>
 <p>If this policy changes, the new version will be posted on this page with its effective date. If you have questions, please write to the email address above.</p>
